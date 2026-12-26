@@ -4,6 +4,8 @@ A free LaTeX editor for Windows with a ribbon like Word's, a visual mode, and a
 converter that moves a paper from one journal template to another, for example
 from IEEE to Elsevier, Springer LNCS or ACM.
 
+![The visual mode of LaTeX Journal Editor next to the PDF](https://raw.githubusercontent.com/imdsafi09/latex-journal-editor/main/docs/images/editor.png)
+
 * **Convert between journals.** Give it your manuscript and the template of the
   new journal. It shows a plan, writes a new project, compiles it, and then
   checks that no word, number, equation, citation, label or image was lost. The
@@ -43,6 +45,8 @@ Add `[ai]` for the optional assistant. If no LaTeX is found, the program offers
 to install one; `latex-journal-editor install-tex` does the same.
 
 ## Convert a manuscript
+
+![From an IEEE paper to an Elsevier paper: source, visual mode, plan, result](https://raw.githubusercontent.com/imdsafi09/latex-journal-editor/main/docs/images/demo.gif)
 
 In the program: **Journal Templates > Convert manuscript**. On the command line:
 

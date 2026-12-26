@@ -97,6 +97,8 @@ and all files from `packaging/out/release`. For PyPI, start
 `.github/workflows/release.yml` by hand on that tag. It uses Trusted Publishing,
 which has to be set up on PyPI once.
 
+`scripts/make_screenshots.py <empty folder>` renews the pictures in the README.
+
 The updater in the program reads the newest GitHub release (`updates.feed` in
 the settings), and installs a file only if its checksum is in that list.
 

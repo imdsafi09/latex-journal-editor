@@ -113,7 +113,7 @@ def trimmed_tex(src: Path) -> Path:
     """The parts of a TeX Live that users need. Hard links, so nothing is copied."""
     dest = OUT / "tex"
     shutil.rmtree(dest, ignore_errors=True)
-    skip = re.compile(r"^(current/(install-tl.*|tlpkg/(backups|texlive\.tlpdb\.main.*|texlive\.profile)|texmf-dist/(doc|source)|texmf-var/luatex-cache|texmf-var/tex|tl-tray-menu\.exe)|_.*|user-.*|texmf-home)(/|$)")
+    skip = re.compile(r"^(current/(install-tl.*|tlpkg/(backups|texlive\.tlpdb\.main.*|texlive\.profile)|texmf-dist/(doc|source)|texmf-var/luatex-cache|texmf-var/tex|texmf-var/web2c/[^/]*\.log|tl-tray-menu\.exe)|_.*|user-.*|texmf-home)(/|$)")
     for d, ds, fs in os.walk(src):
         rel = Path(d).relative_to(src).as_posix()
         pre = "" if rel == "." else rel + "/"
