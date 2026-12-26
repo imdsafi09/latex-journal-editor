@@ -18,7 +18,7 @@ automatic test or a check on the finished program, on Windows 11 with TeX Live 2
 | Installing the offline version over an older one | Replaces its LaTeX. Packages that you added must be installed again; the program asks when a paper needs them |
 | Assistant | Tested with stand-in servers. No request was sent to a paid service |
 | Zotero | Tested with a stand-in for its local interface, not with Zotero itself |
-| Program updates | Tested with a local server. There is no public release yet, so the update search finds nothing |
+| Program updates | Tested with a local server. Not yet tried with two real releases |
 | Code signing | The files are not signed. Windows SmartScreen can warn |
 | Windows 10, a freshly installed Windows, several monitors | Not tested. The program was started without Python and TeX on the path, on the computer where it was built |
 | Linux, macOS | Not supported. Much of the code is portable, but nothing was tried there |

@@ -1,9 +1,9 @@
-# Runs when a tag such as v0.1.0 is pushed. Set up "Trusted Publishing" for this
-# repository on PyPI first (workflow release.yml, environment pypi).
+# Started by hand only (Actions > release > Run workflow, choose a tag such as v0.1.0).
+# It makes the GitHub release if there is none yet, and uploads the wheel to PyPI. Set up
+# "Trusted Publishing" for this repository on PyPI first (workflow release.yml, environment pypi).
 name: release
 on:
-  push:
-    tags: ["v*"]
+  workflow_dispatch:
 jobs:
   build:
     runs-on: windows-latest
@@ -19,7 +19,8 @@ jobs:
         run: test "v$(python -c 'import latexjournaleditor; print(latexjournaleditor.__version__)')" = "$GITHUB_REF_NAME"
       # Builds the online versions. The offline ones need a TeX Live, see docs/DEVELOPER.md.
       - run: python scripts/build_release.py
-      - run: gh release create "$env:GITHUB_REF_NAME" (Get-ChildItem packaging/out/release).FullName --generate-notes
+      - shell: bash
+        run: gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" packaging/out/release/* --generate-notes
         env: { GH_TOKEN: "${{ github.token }}" }
       - run: New-Item -ItemType Directory dist; Copy-Item packaging/out/release/latex_journal_editor-* dist
       - uses: actions/upload-artifact@v4

@@ -20,7 +20,8 @@ missing.
 
 ## Install
 
-**Windows 10 or 11 (64-bit).** Four files; no administrator rights and no Python needed:
+**Windows 10 or 11 (64-bit).** Get one of these four files from the
+[Releases page](https://github.com/imdsafi09/latex-journal-editor/releases/latest); no administrator rights and no Python needed:
 
 | File | For whom |
 |---|---|

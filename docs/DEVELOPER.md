@@ -91,11 +91,11 @@ This writes the installers, portable ZIPs, wheel, source archive and
 once without Python or TeX on the path. Without `--tex` only the online
 versions are made. `--only app,installer` builds parts.
 
-To publish: raise `__version__` in `src/latexjournaleditor/__init__.py`, commit, push
-a tag such as `v0.1.0`. `.github/workflows/release.yml` builds the online
-versions and uploads the wheel to PyPI through Trusted Publishing, which has to
-be set up on PyPI once. Upload the offline files to the release by hand, and
-add their checksums to `SHA256SUMS.txt`.
+To publish: raise `__version__` in `src/latexjournaleditor/__init__.py`, commit, build,
+test the installers, and make a GitHub release with a tag such as `v0.1.0`
+and all files from `packaging/out/release`. For PyPI, start
+`.github/workflows/release.yml` by hand on that tag. It uses Trusted Publishing,
+which has to be set up on PyPI once.
 
 The updater in the program reads the newest GitHub release (`updates.feed` in
 the settings), and installs a file only if its checksum is in that list.
