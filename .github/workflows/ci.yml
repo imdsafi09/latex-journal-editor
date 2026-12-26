@@ -1,0 +1,14 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests --select F,E9
+      # The tests that need TeX skip themselves when there is none.
+      - run: pytest
+        env: { QT_QPA_PLATFORM: offscreen, QT_QPA_FONTDIR: 'C:\Windows\Fonts' }

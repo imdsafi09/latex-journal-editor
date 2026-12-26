@@ -1,0 +1,95 @@
+%% Sample manuscript for LaTeX Journal Editor. The study, authors and numbers are synthetic.
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\graphicspath{{figures/}}
+
+% author macros
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\Real}{\mathbb{R}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\def\ie{\emph{i.e.}}
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\begin{document}
+
+\title{Adaptive Step Selection for Noisy Gradient Estimation: A Synthetic Benchmark Study}
+
+\author{Alex~Sample,~\IEEEmembership{Member,~IEEE,}
+        Bo~M\"uster,
+        and~Chlo\'e~Exemple,~\IEEEmembership{Senior~Member,~IEEE}%
+\thanks{Manuscript received January 5, 2026; revised March 9, 2026.
+This work was supported by the Example Science Fund under Grant ESF-2026-001. \emph{(Corresponding author: Alex Sample.)}}%
+\thanks{A. Sample and B. M\"uster are with the Department of Electrical Engineering, Example University, 12345 Sampleton, Germany (e-mail: alex.sample@example.edu; bo.muester@example.edu).}%
+\thanks{C. Exemple is with the Institute of Applied Mathematics, Universit\'e Exemple, 75000 Paris, France (e-mail: chloe.exemple@example.org).}}
+
+\markboth{Journal of Sample Manuscripts,~Vol.~1, No.~1, January~2026}%
+{Sample \MakeLowercase{\textit{et al.}}: Adaptive Step Selection}
+
+\maketitle
+
+\begin{abstract}
+We study step selection for gradient estimates that are corrupted by noise with variance $\sigma^2$. The proposed rule lowers the median error by 18.4\% on a synthetic benchmark of 240 problems, while it needs only $\mathcal{O}(n\log n)$ operations. All data in this sample manuscript are synthetic.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Gradient estimation, step selection, noise, synthetic benchmark.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+\IEEEPARstart{N}{oisy} gradients appear in filtering~\cite{kalman1960}, communication~\cite{shannon1948} and learning~\cite{lecun2015,hochreiter1997}. A step that is too large amplifies noise, \ie{} the estimate diverges; a step that is too small wastes evaluations~\cite{metropolis1953}. Section~\ref{sec:method} describes the method and Section~\ref{sec:results} the results.
+
+The contributions of this paper are:
+\begin{itemize}
+  \item a step rule that depends on two measurable quantities only;
+  \item a proof of convergence (Theorem~\ref{thm:main});
+  \item a benchmark with 240 synthetic problems, see Table~\ref{tab:main}.
+\end{itemize}
+
+\input{sections/method}
+\input{sections/results}
+
+\section{Conclusion}
+The rule in~\eqref{eq:rule} is simple and robust. Future work will consider correlated noise with $\rho > 0.5$.
+
+\appendices
+\section{Proof of Theorem~\ref{thm:main}}
+\label{app:proof}
+Insert~\eqref{eq:rule} into~\eqref{eq:model} and take expectations:
+\begin{equation}
+  \mathbb{E}\left[\lVert \vect{x}_{k+1}-\vect{x}^\star\rVert^2\right] \le \left(1-\frac{\mu}{2L}\right)\mathbb{E}\left[\lVert \vect{x}_{k}-\vect{x}^\star\rVert^2\right].
+  \label{eq:proof}
+\end{equation}
+Repeated use of~\eqref{eq:proof} gives the claim.
+
+\section{Benchmark Parameters}
+All problems use $n \in \{16, 64, 256\}$ and seeds 1--80.
+
+\section*{Acknowledgment}
+The authors thank the Example Computing Center for 1200 core hours.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\begin{IEEEbiographynophoto}{Alex Sample}
+is a fictional author who studies noisy sample data at Example University.
+\end{IEEEbiographynophoto}
+\begin{IEEEbiographynophoto}{Bo M\"uster}
+is a fictional author of test documents.
+\end{IEEEbiographynophoto}
+
+\end{document}

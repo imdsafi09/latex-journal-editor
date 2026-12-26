@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+dist/
+build/
+!src/latexjournaleditor/build/
+*.egg-info/
+runtime/
+.pytest_cache/
+.ruff_cache/
+_build/
+.galley/
+packaging/out/

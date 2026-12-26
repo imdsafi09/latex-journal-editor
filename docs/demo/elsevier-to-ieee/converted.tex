@@ -1,0 +1,158 @@
+% Converted by LaTeX Journal Editor 0.1.0 from elsarticle to IEEEtran.
+% The original manuscript was not changed. See conversion-report.html for all changes.
+% Points that need your attention are listed in the report under "To review".
+\documentclass[journal]{IEEEtran}
+
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{hyperref}
+
+%% Sample manuscript for LaTeX Journal Editor. The study, authors and numbers are synthetic.
+\newcommand{\Tin}{T_{\mathrm{in}}}
+\newcommand{\degC}{\ensuremath{^{\circ}\mathrm{C}}}
+
+\begin{document}
+
+\title{Heat loss in layered walls: a synthetic data study}
+
+\author{Dana~Beispiel,
+        Emil~\L ukasz,
+        and~Fay~O'Sample%
+\thanks{\emph{(Corresponding author: Dana Beispiel.)}}%
+\thanks{D.~Beispiel is with the Department of Civil Engineering, Example University, 1 Sample Street, 12345 Sampleton, Germany (e-mail: dana.beispiel@example.edu).}%
+\thanks{E.~\L ukasz is with the Department of Civil Engineering, Example University, 1 Sample Street, 12345 Sampleton, Germany; and also with Example Institute for Buildings, Oslo, Norway (e-mail: emil@example.org).}%
+\thanks{F.~O'Sample is with Example Institute for Buildings, Oslo, Norway.}%
+\thanks{All data in this sample manuscript are synthetic.}%
+}
+
+\markboth{}%
+{Beispiel et al.: Heat loss in layered walls: a synthetic data study}
+
+\maketitle
+
+\begin{abstract}
+A model for heat loss in layered walls is fitted to 96 synthetic test walls. The mean absolute error is 0.37~W/m$^2$, which is 22\% lower than that of the single-layer model.
+\end{abstract}
+
+\begin{IEEEkeywords}
+heat transfer, layered walls, synthetic data, building physics
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+Heat loss through walls has been modelled with filters \citep{kalman1960} and with sampling methods \citep[see][p.~1088]{metropolis1953}. \citet{shannon1948} gives the information limit that we use in Section~\ref{sec:model}. Learning methods \citep{lecun2015,hochreiter1997} need more data than is available here.
+
+\section{Model}
+\label{sec:model}
+The flux through $m$ layers is
+\begin{equation}
+  q = \frac{\Tin - T_{\mathrm{out}}}{R_{\mathrm{si}} + \sum_{j=1}^{m} d_j/\lambda_j + R_{\mathrm{se}}},
+  \label{eq:flux}
+\end{equation}
+with $R_{\mathrm{si}} = 0.13$ and $R_{\mathrm{se}} = 0.04$. The transient case follows
+\begin{align}
+  \rho c \frac{\partial T}{\partial t} &= \frac{\partial}{\partial x}\left(\lambda \frac{\partial T}{\partial x}\right), \label{eq:heat}\\
+  T(0,t) &= \Tin, \quad T(L,t) = T_{\mathrm{out}}. \nonumber
+\end{align}
+
+\begin{algorithm}
+\caption{Fit of the layered model}
+\label{alg:fit}
+\KwIn{measurements $q_i$, start values $\lambda_j$}
+\While{change $> 10^{-6}$}{
+  compute residuals from Eq.~(\ref{eq:flux})\;
+  update $\lambda_j$\;
+}
+\end{algorithm}
+
+\subsection{Discretisation}
+\subsubsection{Grid}
+The grid has 200 cells. The spectral step uses \citet{cooley1965}, and Algorithm~\ref{alg:fit} fits the parameters.
+
+\section{Results}
+\label{sec:results}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\columnwidth]{figs/profile.pdf}
+  \caption{Temperature profiles for three walls.}
+  \label{fig:profile}
+\end{figure}
+
+\begin{figure*}[htbp]
+  \centering
+  \subfloat[{Wall A}\label{fig:walls:a}]{\begin{minipage}[b]{0.48\textwidth}\centering
+    \includegraphics[width=\textwidth]{figs/wall_a.png}
+  \end{minipage}}
+  \hfill
+  \subfloat[{Wall B}\label{fig:walls:b}]{\begin{minipage}[b]{0.48\textwidth}\centering
+    \includegraphics[width=\textwidth]{figs/wall_b.png}
+  \end{minipage}}
+  \caption{Synthetic flux maps for two walls.}
+  \label{fig:walls}
+\end{figure*}
+
+\begin{table*}[htbp]
+  \centering
+  \caption{Error by wall type (synthetic data).}
+  \label{tab:err}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Wall type & Walls & Single-layer MAE & Layered MAE & Max.\ error & Bias \\
+    \midrule
+    Brick      & 32 & 0.51 & 0.39 & 1.42 & $-0.03$ \\
+    Timber     & 32 & 0.44 & 0.35 & 1.18 & 0.02 \\
+    Concrete   & 32 & 0.47 & 0.37 & 1.29 & $-0.01$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+  \centering
+  \caption{Layer properties used in the study.}
+  \label{tab:layers}
+  \begin{tabularx}{\textwidth}{lXr}
+    \toprule
+    Layer & Description & $\lambda$ (W/mK) \\
+    \midrule
+    Plaster & Interior gypsum plaster, 12.5~mm & 0.25 \\
+    Insulation & Mineral wool between studs, 160~mm & 0.035 \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+Table~\ref{tab:err} shows the largest gain for brick (23.5\%). Figs.~\ref{fig:profile} and~\ref{fig:walls} agree at 20\,\degC.
+
+\section{Conclusions}
+The layered model of Eq.~\eqref{eq:flux} is accurate enough for screening.
+
+\appendices
+\section{Grid study}
+\label{app:grid}
+Halving the grid changes $q$ by less than 0.2\%:
+\begin{equation}
+  \frac{|q_{200}-q_{400}|}{q_{400}} = 0.0017 .
+\end{equation}
+
+\section*{CRediT authorship contribution statement}
+\textbf{Dana Beispiel:} Conceptualization, Writing -- original draft. \textbf{Emil \L ukasz:} Software, Validation. \textbf{Fay O'Sample:} Supervision.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests.
+
+\section*{Data availability}
+The synthetic data are included with this sample.
+
+\section*{Acknowledgment}
+This work was funded by the Example Building Council, grant EBC-77.
+
+\bibliographystyle{IEEEtranN}
+\bibliography{refs}
+
+\end{document}

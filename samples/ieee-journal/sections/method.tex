@@ -1,0 +1,46 @@
+\section{Method}
+\label{sec:method}
+\subsection{Model}
+Let $f:\Real^n\to\Real$ be $L$-smooth and $\mu$-strongly convex. We observe
+\be\label{eq:model}
+  \vect{g}_k = \nabla f(\vect{x}_k) + \vect{\eta}_k, \qquad \vect{\eta}_k \sim \mathcal{N}(\vect{0}, \sigma^2 \vect{I}).
+\ee
+The step is chosen as
+\begin{equation}
+  \alpha_k = \argmin_{\alpha \ge 0} \; \frac{L\alpha^2}{2}\left(\lVert\vect{g}_k\rVert^2 + n\sigma^2\right) - \alpha \lVert\vect{g}_k\rVert^2 .
+  \label{eq:rule}
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+If $\alpha_k$ follows~\eqref{eq:rule}, then $\vect{x}_k$ converges linearly to a ball of radius $\sigma\sqrt{n/\mu L}$.
+\end{theorem}
+\begin{IEEEproof}
+See Appendix~\ref{app:proof}.
+\end{IEEEproof}
+
+\subsection{Moments}
+The first two moments satisfy
+\begin{IEEEeqnarray}{rCl}
+  \mathbb{E}[\vect{g}_k] & = & \nabla f(\vect{x}_k), \label{eq:m1}\\
+  \operatorname{Var}[\vect{g}_k] & = & \sigma^2 \vect{I}. \label{eq:m2}
+\end{IEEEeqnarray}
+In matrix form,
+\begin{align}
+  \vect{A} &= \begin{bmatrix} 1 & 0.25 \\ 0.25 & 2 \end{bmatrix}, &
+  \det \vect{A} &= 1.9375, \nonumber\\
+  \int_0^1 e^{-t^2}\,dt &\approx 0.7468. \label{eq:int}
+\end{align}
+
+\begin{algorithm}[t]
+\caption{Adaptive step selection}
+\label{alg:step}
+\begin{algorithmic}[1]
+\Require initial point $\vect{x}_0$, noise level $\sigma$
+\For{$k = 0, 1, \dots, K-1$}
+  \State measure $\vect{g}_k$
+  \State $\alpha_k \gets \lVert\vect{g}_k\rVert^2 / \bigl(L(\lVert\vect{g}_k\rVert^2+n\sigma^2)\bigr)$ \Comment{closed form of~\eqref{eq:rule}}
+  \State $\vect{x}_{k+1} \gets \vect{x}_k - \alpha_k \vect{g}_k$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+Algorithm~\ref{alg:step} costs one gradient per step. The transform step uses the fast algorithm of~\cite{cooley1965}.

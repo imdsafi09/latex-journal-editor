@@ -1,0 +1,41 @@
+\documentclass[a4paper,fleqn]{cas-sc}
+\usepackage[authoryear]{natbib}
+\usepackage{graphicx}
+\begin{document}
+\let\WriteBookmarks\relax
+\shorttitle{Short title}
+\shortauthors{Author et al.}
+\title[mode=title]{Title of the paper}
+\author[1]{First Author}[orcid=0000-0000-0000-0000]
+\cormark[1]
+\ead{first@example.org}
+\credit{Conceptualization, Writing}
+\affiliation[1]{organization={Department, University},
+            city={City},
+            country={Country}}
+\cortext[1]{Corresponding author}
+\begin{abstract}
+Write the abstract here.
+\end{abstract}
+\begin{highlights}
+\item First highlight
+\item Second highlight
+\item Third highlight
+\end{highlights}
+\begin{keywords}
+first keyword \sep second keyword
+\end{keywords}
+\maketitle
+\section{Introduction}
+Write the introduction here.
+\printcredits
+\section*{Declaration of competing interest}
+State competing interests here.
+\section*{Acknowledgements}
+Thank people here.
+\appendix
+\section{First appendix}
+Appendix text.
+\bibliographystyle{cas-model2-names}
+\bibliography{references}
+\end{document}
